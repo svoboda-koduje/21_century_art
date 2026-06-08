@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umění 21. století: Bez hranic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        :root {
+            --bg-warm: #f9f7f2;
+            --accent-charcoal: #2c2c2c;
+            --accent-gold: #c5a059;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-warm);
+            color: var(--accent-charcoal);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+        }
+
+        .gallery-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .glass-nav {
+            background: rgba(249, 247, 242, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .shredder-animation {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .shred-line {
+            width: 100%;
+            height: 2px;
+            background: white;
+            position: absolute;
+            bottom: 0;
+            animation: shred 2s infinite linear;
+        }
+
+        @keyframes shred {
+            0% { height: 0; }
+            100% { height: 100%; background: repeating-linear-gradient(90deg, transparent, transparent 5px, var(--bg-warm) 5px, var(--bg-warm) 10px); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #2c2c2c, #c5a059);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Styl pro dočasné obrazové boxy před vložením reálných souborů */
+        .img-placeholder {
+            background-color: #eae6db;
+            border: 2px dashed #c5a059;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+            color: #6e675a;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<nav class="glass-nav fixed top-0 w-full z-50 border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+        <span class="font-bold tracking-widest uppercase text-sm">Art 21 | Edukace SŠ</span>
+        <div class="hidden md:flex space-x-8 text-xs font-semibold uppercase tracking-wider">
+            <a href="#intro" class="hover:text-amber-600 transition">Úvod</a>
+            <a href="#street" class="hover:text-amber-600 transition">01: Street Art</a>
+            <a href="#concept" class="hover:text-amber-600 transition">02: Koncept</a>
+            <a href="#immersive" class="hover:text-amber-600 transition">03: Zážitek</a>
+            <a href="#digital" class="hover:text-amber-600 transition">04: Digitál</a>
+        </div>
+    </div>
+</nav>
+
+<header id="intro" class="pt-32 pb-16 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-block px-3 py-1 bg-stone-200 text-stone-800 text-xs font-mono uppercase rounded mb-4">Úvod do dějin současného umění</div>
+        <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">Umění 21. století: <br><span class="gradient-text italic">Svět bez pevných hranic</span></h1>
+        <p class="text-base md:text-lg text-stone-600 mb-8 leading-relaxed max-w-2xl mx-auto">
+            Pokud si pod pojmem „umění“ představíte jen olejomalbu ve zlatém rámu nebo antickou sochu, dnešek vás vyvede z omylu. Dnes smazáváme hranice mezi elitním galerijním prostorem a každodenní realitou.
+        </p>
+
+        <div class="my-8 rounded-2xl overflow-hidden shadow-md max-w-3xl mx-auto">
+            <img src="uvod_kolaz_umenie.jpg" alt="Co je umění dnes? Koláž tradičního obrazu a smartphonu" class="w-full h-auto object-cover max-h-[400px] hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+            <div class="img-placeholder w-full h-[300px] rounded-2xl">
+                <span class="font-bold text-sm block mb-1">🖼️ ÚVODNÍ VIZUÁL Prezentace</span>
+                <span class="text-xs font-mono opacity-80">Název: uvod_kolaz_umenie.jpg | Rozlišení: 1200 × 500 px</span>
+                <span class="text-[11px] italic mt-2 max-w-md block">Koláž vyjadřující střet klasického světa (olejomalba) a digitální reality (smartphone).</span>
+            </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200/60 p-4 rounded-xl text-left max-w-2xl mx-auto mt-6">
+            <p class="text-xs text-amber-900 font-medium leading-relaxed">
+                💡 <strong>Poznámka pro učitele (Cíl 10-15 min výkladu):</strong> Cílem je studentům ukázat, že v 21. století již nerozhoduje dokonalé řemeslo, ale <strong>nápad (koncept) a schopnost vyvolat reakci</strong>. Diskutujte s nimi o tom, co pro ně osobně znamená estetická hodnota.
+            </p>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 space-y-24 pb-32">
+
+    <section id="street" class="grid md:grid-cols-2 gap-12 items-center pt-12 border-t border-stone-200">
+        <div class="space-y-6">
+            <div class="inline-block px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold uppercase rounded">Místnost 01: Ulice jako největší galerie</div>
+            <h2 class="text-3xl md:text-4xl font-bold">Street Art & Banksy</h2>
+            <p class="text-stone-600 leading-relaxed text-sm md:text-base">
+                Umění záměrně uteklo z luxusních institucí přímo mezi obyčejné lidi. Britský streetartový umělec <strong>Banksy</strong>, jehož identita zůstává neznámá, využívá techniku šablon a spreje pro bleskurychlé vyjádření silného politického či sociálního vzkazu.
+            </p>
+            <p class="text-stone-600 leading-relaxed text-sm md:text-base">
+                Jeho slavný počin s dílem <em>Dívka s balónkem</em> ukázal, jak se z destrukce může stát performance. Vteřinu po vydražení obrazu za více než milion liber se spustil skartovač v rámu, čímž Banksy radikálně zkritizoval komercionalizaci umění. Paradoxně tím cenu díla ještě znásobil.
+            </p>
+            
+            <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
+                <h4 class="font-bold text-sm mb-1">Banksyho efekt: Růst ceny po "zničení"</h4>
+                <div class="chart-container mt-2">
+                    <canvas id="banksyChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center space-y-6">
+            <div class="w-full max-w-[320px] rounded-xl overflow-hidden shadow-md">
+                <img src="banksy_girl_with_balloon.jpg" alt="Banksy - Dívka s balónkem" class="w-full h-auto hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                <div class="img-placeholder w-full h-[380px] rounded-xl">
+                    <span class="font-bold text-xs block mb-1">🖼️ UKÁZKA: Dívka s balónkem</span>
+                    <span class="text-[10px] font-mono opacity-80">banksy_girl_with_balloon.jpg</span>
+                    <span class="text-[10px] font-mono opacity-80">Rozlišení: 600 × 800 px</span>
+                </div>
+            </div>
+
+            <div id="shredder-box" class="w-full max-w-[320px] h-64 bg-stone-800 rounded-xl shadow-inner relative flex items-center justify-center cursor-pointer group overflow-hidden">
+                <div id="art-piece" class="w-40 h-48 bg-white shadow-lg border-2 border-stone-300 flex flex-col items-center justify-center p-3 transition-all duration-[2000s] linear">
+                    <div class="text-4xl mb-1">🎈</div>
+                    <div class="text-[10px] text-center font-serif italic">Love is in the Bin</div>
+                    <div id="shredder-overlay" class="shredder-animation absolute inset-0 hidden">
+                        <div class="shred-line"></div>
+                    </div>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 bg-black/70 text-white text-[11px] py-2 text-center group-hover:bg-amber-700 transition font-medium">👉 Klikni pro demonstraci skartace</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="concept" class="bg-white rounded-3xl p-6 md:p-12 shadow-sm border border-stone-200/60 pt-12">
+        <div class="max-w-3xl mx-auto text-center mb-10">
+            <div class="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-xs font-bold uppercase rounded mb-3">Místnost 02: Síla konceptu a globalizace</div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Když je myšlenka důležitější než hmota</h2>
+            <p class="text-stone-600 text-sm md:text-base leading-relaxed">
+                V konceptuálním umění ustupuje tradiční řemeslné zpracování do pozadí. Nejdůležitější je samotná myšlenka a kontext, do kterého umělec diváka zasadí.
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="space-y-4 bg-stone-50 p-6 rounded-2xl border border-stone-100">
+                <h3 class="text-xl font-bold text-amber-800">Ai Weiwei: Slunečnicová semínka</h3>
+                <p class="text-xs md:text-sm text-stone-600 leading-relaxed">
+                    Čínský disident nechal tradičními řemeslníky ručně vyrobit a namalovat <strong>100 milionů porcelánových semínek</strong>, která vysypal na podlahu galerie Tate Modern v Londýně. Z dálky jednolitá šedá plocha je zblízka masou unikátů. Jde o hlubokou vizualizaci čínské populace, masové výroby (Made in China) a geopolitické ztráty individuality.
+                </p>
+                <div class="rounded-xl overflow-hidden shadow-sm mt-3">
+                    <img src="ai_weiwei_sunflower_seeds.jpg" alt="Ai Weiwei - Sunflower Seeds" class="w-full h-auto hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                    <div class="img-placeholder w-full h-[200px] rounded-xl">
+                        <span class="font-bold text-xs block mb-1">🖼️ UKÁZKA: Sunflower Seeds</span>
+                        <span class="text-[10px] font-mono opacity-80">ai_weiwei_sunflower_seeds.jpg | 800 × 500 px</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4 bg-stone-50 p-6 rounded-2xl border border-stone-100 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-stone-900">Maurizio Cattelan: Comedian</h3>
+                    <p class="text-xs md:text-sm text-stone-600 leading-relaxed mb-4">
+                        Obyčejný banán přilepený stříbrnou páskou na zeď na veletrhu Art Basel v roce 2019 se prodal za 120 000 dolarů. Šok? Podvod? Spíše geniální reflexe toho, jak funguje současný trh. Kupec si nekoupil banán, který za pár dní shnil, nýbž <strong>certifikát pravosti a návod na instalaci</strong>. Umělec vytvořil globální mediální událost.
+                    </p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-stone-200">
+                    <h4 class="font-bold text-xs uppercase tracking-wide text-stone-500 mb-2 text-center">Simulátor hodnoty pozornosti</h4>
+                    <div class="flex flex-col items-center py-4 bg-stone-50 rounded-lg mb-3">
+                        <div id="banana-emoji" class="text-4xl mb-2 transition-transform duration-300">🍌</div>
+                        <div class="text-2xl font-bold font-mono" id="banana-price">0 $</div>
+                    </div>
+                    <button onclick="increaseBananaHype()" class="w-full bg-stone-950 text-white py-2 rounded-lg text-xs font-bold hover:bg-amber-600 transition uppercase tracking-wider">Generovat mediální zájem / Přidat Hype</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="immersive" class="space-y-8 pt-12 border-t border-stone-200">
+        <div class="max-w-3xl">
+            <div class="inline-block px-3 py-1 bg-purple-100 text-purple-800 text-xs font-bold uppercase rounded mb-3">Místnost 03: Pohlcující zážitek (Immersive Art)</div>
+            <h2 class="text-3xl md:text-4xl font-bold">Umění, které už jen nepozorujeme, ale prožíváme</h2>
+            <p class="text-stone-600 text-sm md:text-base leading-relaxed mt-2">
+                Dnešní divák nechce stát v uctivé vzdálenosti od obrazu. Chce do uměleckého díla fyzicky vstoupit a stát se jeho organickou součástí. Tento trend úzce souvisí s rozvojem vizuální kultury na sociálních sítích.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-stone-900 text-stone-100 p-6 rounded-2xl shadow-md flex flex-col justify-between">
+                <div class="space-y-3">
+                    <span class="text-amber-400 font-mono text-[11px] uppercase tracking-widest">// London, Tate Modern</span>
+                    <h3 class="text-2xl font-bold text-white">Olafur Eliasson: <br><span class="italic text-stone-300">The Weather Project</span></h3>
+                    <p class="text-xs text-stone-300 leading-relaxed">
+                        Dánsko-islandský umělec nainstaloval do obří turbínové haly umělé slunce složené ze stovek žárovek, vypustil umělou mlhu a strop pokryl zrcadly. Návštěvníci si hromadně lehali na podlahu, sledovali své drobné siluety ve výšce a prožívali kontemplativní moment sounáležitosti.
+                    </p>
+                </div>
+                <div class="rounded-xl overflow-hidden mt-6 shadow-lg">
+                    <img src="eliasson_the_weather_project.jpg" alt="Olafur Eliasson - The Weather Project" class="w-full h-auto hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                    <div class="img-placeholder w-full h-[200px] bg-stone-800 border-stone-700 text-stone-400">
+                        <span class="font-bold text-xs block mb-1 text-stone-200">🖼️ UKÁZKA: The Weather Project</span>
+                        <span class="text-[10px] font-mono opacity-70">eliasson_the_weather_project.jpg | 800 × 500 px</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-stone-900 text-stone-100 p-6 rounded-2xl shadow-md flex flex-col justify-between">
+                <div class="space-y-3">
+                    <span class="text-amber-400 font-mono text-[11px] uppercase tracking-widest">// Global Phenomenon</span>
+                    <h3 class="text-2xl font-bold text-white">Yayoi Kusama: <br><span class="italic text-stone-300">Infinity Mirror Rooms</span></h3>
+                    <p class="text-xs text-stone-300 leading-relaxed">
+                        Japonská autorka buduje zrcadlové místnosti vyplněné tisíci visícími LED světly, která se v zrcadlech nekonečně multiplikují. Divák okamžitě ztrácí prostorovou orientaci a získává intenzivní, až spirituální pocit, že se vznáší uprostřed širého makrokosmu.
+                    </p>
+                </div>
+                <div class="rounded-xl overflow-hidden mt-6 shadow-lg">
+                    <img src="kusama_infinity_mirror_room.jpg" alt="Yayoi Kusama - Infinity Mirror Room" class="w-full h-auto hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                    <div class="img-placeholder w-full h-[200px] bg-stone-800 border-stone-700 text-stone-400">
+                        <span class="font-bold text-xs block mb-1 text-stone-200">🖼️ UKÁZKA: Infinity Mirror Room</span>
+                        <span class="text-[10px] font-mono opacity-70">kusama_infinity_mirror_room.jpg | 800 × 500 px</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="digital" class="space-y-8 pt-12 border-t border-stone-200">
+        <div class="flex flex-col md:flex-row gap-12 items-center">
+            <div class="md:w-1/2 space-y-6">
+                <div class="inline-block px-3 py-1 bg-purple-100 text-purple-800 text-xs font-bold uppercase rounded">Místnost 04: Digitální plátno a NFT</div>
+                <h2 class="text-3xl md:text-4xl font-bold">Když se štětcem stává počítačový kód</h2>
+                <p class="text-stone-600 text-sm md:text-base leading-relaxed">
+                    Ve 21. století se klasickým malířským plátnem staly monitory a grafický software. Digitální umělec Mike Winkelmann (známý jako <strong>Beeple</strong>) tvořil 13 let (5000 dní) každý den od nuly jedno digitální dílo. 
+                </p>
+                <p class="text-stone-600 text-sm md:text-base leading-relaxed">
+                    Výslednou koláž prodal v prestižní aukční síni Christie's jako NFT (Non-Fungible Token) za astronomických <strong>69 milionů dolarů</strong>. Technologie blockchainu poprvé v historii umožnila spolehlivě ověřit a certifikovat exkluzivní vlastnictví "digitálního originálu" v prostředí, kde lze soubory jinak nekonečně kopírovat.
+                </p>
+
+                <div class="rounded-xl overflow-hidden shadow-sm max-w-[400px]">
+                    <img src="beeple_5000_days.jpg" alt="Beeple - Everydays: The First 5000 Days" class="w-full h-auto hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                    <div class="img-placeholder w-full h-[180px]">
+                        <span class="font-bold text-xs block mb-1">🖼️ UKÁZKA DÍLA: Beeple – 5000 Days</span>
+                        <span class="text-[10px] font-mono opacity-80">beeple_5000_days.jpg | 800 × 800 px</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:w-1/2 bg-stone-950 rounded-3xl p-6 text-white min-h-[420px] flex flex-col justify-between overflow-hidden relative shadow-xl border border-stone-800">
+                <div class="z-10">
+                    <h4 class="text-amber-400 font-mono text-xs uppercase mb-1">// Generativní plátno pro studenty</h4>
+                    <p class="text-[11px] text-stone-400">Pohybujte myší uvnitř černého boxu pro simulaci dynamického generování barevných pixelů AI algoritmem.</p>
+                </div>
+                <canvas id="aiCanvas" class="absolute inset-0 w-full h-full opacity-60"></canvas>
+                <div class="z-10 mt-auto bg-black/70 backdrop-blur-sm p-4 rounded-xl border border-white/10">
+                    <div class="text-xs font-mono text-amber-300">AKTIVNÍ PROMPT: "The future of art in a digital vacuum, high school definition"</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="text-center py-16 border-t border-stone-200 bg-stone-100 rounded-3xl px-6">
+        <h2 class="text-3xl font-bold mb-4 italic">Závěrečná diskuse: Co je tedy umění dnes?</h2>
+        <p class="max-w-2xl mx-auto text-sm md:text-base text-stone-600 mb-8 leading-relaxed">
+            Současné umění má za úkol vyvést diváka z komfortní zóny, donutit ho zastavit se v digitálním toku informací a položit si zásadní otázku: <em>„Proč toto dílo vzniklo a jakou má pro naši společnost hodnotu?“</em>
+        </p>
+        <div class="grid md:grid-cols-3 gap-4 max-w-4xl mx-auto text-left mb-8">
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
+                <span class="text-amber-600 font-bold block mb-1">❓ Otázka 1</span>
+                <p class="text-xs text-stone-600 font-medium">Může mít zničené nebo rozřezané umělecké dílo vyšší hodnotu než dílo neporušené? Proč?</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
+                <span class="text-amber-600 font-bold block mb-1">❓ Otázka 2</span>
+                <p class="text-xs text-stone-600 font-medium">Pokud si koupíte pouze certifikát k banánu na zdi, kupujete si fyzický předmět, nebo zážitek a myšlenku?</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-200">
+                <span class="text-amber-600 font-bold block mb-1">❓ Otázka 3</span>
+                <p class="text-xs text-stone-600 font-medium">Dokáže umělá inteligence plnohodnotně nahradit lidské umělce, nebo je jen pokročilým technickým nástrojem?</p>
+            </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+            <span class="px-4 py-1.5 bg-white border border-stone-300 rounded-full text-xs font-semibold shadow-sm">Provokace</span>
+            <span class="px-4 py-1.5 bg-white border border-stone-300 rounded-full text-xs font-semibold shadow-sm">Imerzivní prožitek</span>
+            <span class="px-4 py-1.5 bg-white border border-stone-300 rounded-full text-xs font-semibold shadow-sm">Síla konceptu</span>
+            <span class="px-4 py-1.5 bg-white border border-stone-300 rounded-full text-xs font-semibold shadow-sm">Blockchain & Kód</span>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-stone-900 text-stone-400 py-10 px-6 text-center text-xs border-t border-stone-800">
+    <p class="mb-2">&copy; 2026 Interaktivní výukový modul pro 2. ročník SŠ | Předmět: Dějiny umění</p>
+    <p class="text-stone-600 text-[11px]">Vytvořeno na základě kurátorských podkladů s použitím knihoven Tailwind CSS a Chart.js.</p>
+</footer>
+
+<script>
+    // --- 1. BANKSY HODNOTOVÝ GRAF (CHART.JS) ---
+    const ctxBanksy = document.getElementById('banksyChart').getContext('2d');
+    new Chart(ctxBanksy, {
+        type: 'bar',
+        data: {
+            labels: ['Před skartací (2018)', 'Po skartaci (2021)'],
+            datasets: [{
+                label: 'Cena v milionech GBP (£)',
+                data: [1.04, 18.5],
+                backgroundColor: ['#2c2c2c', '#c5a059'],
+                borderWidth: 0,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: '#f3f1eb' },
+                    ticks: { font: { size: 10 } }
+                },
+                x: { 
+                    grid: { display: false },
+                    ticks: { font: { size: 11, weight: '600' } }
+                }
+            }
+        }
+    });
+
+    // --- 2. BANKSY SKARTACE (INTERAKCE) ---
+    const shredderBox = document.getElementById('shredder-box');
+    const artPiece = document.getElementById('art-piece');
+    const overlay = document.getElementById('shredder-overlay');
+
+    shredderBox.addEventListener('click', () => {
+        overlay.classList.remove('hidden');
+        artPiece.style.transform = 'translateY(120%)';
+        setTimeout(() => {
+            alert('Fyzické dílo bylo zničeno. Právě vznikla instalace "Love is in the Bin" a její kontextuální hodnota raketově vzrostla!');
+            artPiece.style.transform = 'translateY(0)';
+            overlay.classList.add('hidden');
+        }, 2200);
+    });
+
+    // --- 3. CATTELAN HYPE GENERÁTOR ---
+    let bananaPrice = 0;
+    const bananaPriceEl = document.getElementById('banana-price');
+    const bananaEmoji = document.getElementById('banana-emoji');
+
+    function increaseBananaHype() {
+        if(bananaPrice < 120000) {
+            bananaPrice += 20000;
+            bananaPriceEl.innerText = bananaPrice.toLocaleString() + ' $';
+            bananaEmoji.style.transform = `scale(${1 + (bananaPrice/150000)}) rotate(${bananaPrice/4000}deg)`;
+            
+            if(bananaPrice >= 120000) {
+                bananaPriceEl.classList.remove('text-stone-900');
+                bananaPriceEl.classList.add('text-red-600');
+                bananaPriceEl.innerText = "SOLD OUT: 120,000 $";
+                alert('Banán byl úspěšně prodán sběrateli! Fyzické ovoce sice shnije, ale myšlenka zapsaná v certifikátu žije dál.');
+            }
+        } else {
+            // Reset simulátoru po dosažení limitu
+            bananaPrice = 0;
+            bananaPriceEl.classList.remove('text-red-600');
+            bananaPriceEl.innerText = "0 $";
+            bananaEmoji.style.transform = "scale(1) rotate(0deg)";
+        }
+    }
+
+    // --- 4. GENERATIVNÍ PLÁTNO (AI SIMULACE POMOCÍ MOUSEMOVE) ---
+    const canvas = document.getElementById('aiCanvas');
+    const c = canvas.getContext('2d');
+    let w, h;
+
+    function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    let mouse = { x: w/2, y: h/2 };
+    canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+    });
+
+    function draw() {
+        c.fillStyle = 'rgba(12, 10, 9, 0.08)'; // Velmi tmavé pozadí pro postupné slábnutí stop
+        c.fillRect(0, 0, w, h);
+        
+        for(let i = 0; i < 4; i++) {
+            c.beginPath();
+            c.arc(mouse.x + (Math.random() - 0.5) * 80, mouse.y + (Math.random() - 0.5) * 80, Math.random() * 14, 0, Math.PI * 2);
+            // Generování barevného spektra na základě náhody a pozice
+            c.fillStyle = `hsla(${Math.random() * 360}, 85%, 65%, 0.4)`;
+            c.fill();
+        }
+        requestAnimationFrame(draw);
+    }
+    draw();
+</script>
+
+</body>
+</html>
